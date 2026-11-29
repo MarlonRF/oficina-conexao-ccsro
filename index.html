@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python para Dados</title>
+<meta name="description" content="Fundamentos de análise de dados com Python, com os dados reais de uma pesquisa de conforto térmico numa praça de Santa Maria (RS).">
+<link rel="icon" href="comum/icone.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Source+Sans+Pro:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+:root { --fundo: #ffffff; --lateral: #f6f8fa; --texto: #34343c; --suave: #6c6c6c; --linha: rgba(0,0,0,.09);
+  --cartao: #fafafa; --destaque: #4682B4; }
+html[data-tema="escuro"] { --fundo: #1b1b1e; --lateral: #1e1e1e; --texto: #afb0b1; --suave: #868686;
+  --linha: rgba(255,255,255,.09); --cartao: #222226; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fundo); color: var(--texto); font: 17px/1.7 'Source Sans Pro', system-ui, sans-serif; }
+a { color: var(--destaque); text-decoration: none; } a:hover { text-decoration: underline; }
+h1, h2, h3 { font-family: Lato, 'Source Sans Pro', sans-serif; color: var(--texto); line-height: 1.3; }
+h1 { font-size: 2.1rem; margin: .2em 0 .4em; } h2 { font-size: 1.5rem; margin-top: 2.2em; padding-bottom: .3em;
+  border-bottom: 1px solid var(--linha); }
+code { font-size: .9em; background: var(--cartao); padding: 1px 5px; border-radius: 4px; }
+.lateral { position: fixed; top: 0; left: 0; bottom: 0; width: 260px; background: var(--lateral);
+  border-right: 1px solid var(--linha); padding: 40px 28px; display: flex; flex-direction: column; }
+.lateral img { width: 96px; height: 96px; border-radius: 50%; }
+.lateral .nome { font: 900 1.5rem Lato, sans-serif; margin-top: 14px; color: var(--texto); }
+.lateral .sub { font-style: italic; color: var(--suave); font-size: .95rem; margin: 6px 0 26px; }
+.lateral nav a { display: block; padding: 7px 0; color: var(--texto); font-weight: 600; letter-spacing: .06em;
+  text-transform: uppercase; font-size: .86rem; }
+.lateral nav a:hover { color: var(--destaque); text-decoration: none; }
+.lateral .fim { margin-top: auto; }
+#botao-tema { background: none; border: 1px solid var(--linha); color: var(--texto); border-radius: 18px;
+  padding: 5px 14px; cursor: pointer; font: 600 .85rem 'Source Sans Pro', sans-serif; }
+main { margin-left: 260px; max-width: 860px; padding: 48px 56px 80px; }
+.chamada { font-size: 1.12rem; }
+.botao { display: inline-block; background: var(--destaque); color: #fff; padding: 9px 22px; border-radius: 6px;
+  font-weight: 700; margin-top: 8px; } .botao:hover { text-decoration: none; opacity: .9; }
+.etapa { margin: 26px 0 8px; } .etapa h3 { margin: 0; font-size: 1.12rem; }
+.etapa p { margin: 2px 0 8px; color: var(--suave); }
+.aulas { list-style: none; padding: 0; margin: 0; }
+.aulas li { display: flex; gap: 14px; align-items: baseline; padding: 9px 14px; border-radius: 6px; }
+.aulas li:nth-child(odd) { background: var(--cartao); }
+.aulas .num { font: 700 .9rem Lato, sans-serif; color: var(--destaque); min-width: 26px; }
+.aulas .tempo { margin-left: auto; color: var(--suave); font-size: .9rem; white-space: nowrap; }
+footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--linha); color: var(--suave); font-size: .9rem; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; margin: 14px 0; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--linha); vertical-align: top; }
+th { color: var(--destaque); font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; }
+@media (max-width: 900px) { .lateral { position: static; width: auto; border-right: 0;
+  border-bottom: 1px solid var(--linha); padding: 24px; } main { margin-left: 0; padding: 28px 20px 60px; } }
+@media print { html { --fundo: #fff; --lateral: #fff; --texto: #222; --suave: #555; --cartao: #f4f4f4; }
+  .lateral { display: none; } main { margin: 0; padding: 0; } #botao-tema { display: none; } }
+</style>
+<script>
+(() => {
+  const CHAVE = "curso-tema";
+  const ler = () => { try { return localStorage.getItem(CHAVE); } catch (e) { return null; } };
+  const atual = () => ler() || (matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro");
+  const aplicar = (t) => { document.documentElement.dataset.tema = t;
+    const b = document.getElementById("botao-tema"); if (b) b.textContent = t === "escuro" ? "☀ Tema claro" : "☾ Tema escuro"; };
+  aplicar(atual());
+  window.addEventListener("beforeprint", () => { document.documentElement.dataset.tema = "claro"; });
+  window.addEventListener("afterprint", () => aplicar(atual()));
+  document.addEventListener("DOMContentLoaded", () => {
+    aplicar(atual());
+    const b = document.getElementById("botao-tema");
+    if (b) b.onclick = () => { const t = atual() === "escuro" ? "claro" : "escuro";
+      try { localStorage.setItem(CHAVE, t); } catch (e) {} aplicar(t); };
+  });
+})();
+</script>
+</head><body>
+<aside class="lateral"><a href="./"><img src="comum/icone.png" alt=""></a>
+<a class="nome" href="./">Python para Dados</a><div class="sub">Trilha da Oficina Conexão CCSRO</div>
+<nav><a href="#inicio">Início</a><a href="#aulas">Aulas</a><a href="#como">Como funciona</a><a href="dicionario/">Dados</a><a href="#sobre">Sobre</a></nav><div class="fim"><button id="botao-tema" type="button"></button></div></aside>
+<main>
+<section id="inicio"><h1>Python para Dados</h1>
+<p class="chamada">Fundamentos de análise de dados com Python, com os dados reais de uma pesquisa de conforto térmico numa praça de Santa Maria (RS). São 19 aulas e
+2 páginas de consulta, cerca de
+24 horas no total: da leitura da tabela até um primeiro modelo avaliado com treino e teste.</p>
+<p><span class="markdown prose dark:prose-invert contents"><span class="paragraph">Para quem já fez um curso introdutório de Python (variáveis, listas, <code>if</code>, <code>for</code>, funções) e quer aprender pandas, gráficos e um primeiro modelo com dados de verdade.</span></span></p>
+<a class="botao" href="00_Comece_por_aqui/">Comece pela aula 00</a></section>
+<section id="como"><h2>Como funciona</h2>
+<ul>
+<li>Cada aula é uma página que <b>roda no seu navegador</b>, sem instalar nada. Os códigos da aula rodam sozinhos e mostram o resultado logo abaixo.</li>
+<li>Nos <b>exercícios</b>, você escreve na caixa e clica em <b>Rodar</b>.</li>
+<li>No fim de cada seção há um <b>laboratório</b>: copie qualquer trecho da seção, cole, mude e rode à vontade, sem estragar a aula.</li>
+<li>O que você escreve fica só na aba aberta. Para guardar, use <b>Baixar meu código</b> ou <b>Salvar como PDF</b>.</li>
+<li>Na primeira vez, cada página leva até um minuto para carregar; depois, fica mais rápida.</li>
+</ul></section>
+<section id="aulas"><h2>Aulas</h2>
+<p>Siga na ordem. Travou 20 minutos no mesmo ponto? Abra a resposta sem culpa e siga.</p>
+<div class="etapa"><h3>Ler e conhecer a tabela</h3><p>De onde vêm os dados, o que é uma linha, o tipo de cada coluna, o que é uma ausência.</p><ul class="aulas"><li><span class="num">00</span><a href="00_Comece_por_aqui/">Comece por aqui: a ponte</a><span class="tempo">40 min</span></li><li><span class="num">01</span><a href="01_Da_lista_de_dicionarios_a_tabela/">Da lista de dicionários à tabela</a><span class="tempo">70 min</span></li><li><span class="num">02</span><a href="02_Tipos_e_dicionario_de_dados/">Tipos e dicionário de dados</a><span class="tempo">60 min</span></li></ul></div><div class="etapa"><h3>Escolher, contar e resumir</h3><p>Filtros, proporções com o denominador certo, média e mediana.</p><ul class="aulas"><li><span class="num">03</span><a href="03_Escolher_colunas_e_linhas/">Escolher colunas e linhas</a><span class="tempo">70 min</span></li><li><span class="num">04</span><a href="04_Contar_frequencias_e_proporcoes/">Contar: frequências e proporções</a><span class="tempo">60 min</span></li><li><span class="num">05</span><a href="05_O_centro_media_mediana_e_moda/">O centro: média, mediana e moda</a><span class="tempo">70 min</span></li></ul></div><div class="etapa"><h3>Ver a forma e o espalhamento</h3><p>Histograma, desvio padrão, quartis e boxplot.</p><ul class="aulas"><li><span class="num">06</span><a href="06_A_forma_dos_dados_histograma/">A forma dos dados: histograma</a><span class="tempo">80 min</span></li><li><span class="num">07</span><a href="07_Espalhamento_desvio_padrao_e_quartis/">Espalhamento: desvio padrão e quartis</a><span class="tempo">80 min</span></li><li><span class="num">08</span><a href="08_Boxplot_passo_a_passo/">Boxplot passo a passo</a><span class="tempo">70 min</span></li></ul></div><div class="etapa"><h3>Comparar, ordenar no tempo e relacionar</h3><p>Grupos, séries e correlação.</p><ul class="aulas"><li><span class="num">09</span><a href="09_Comparar_grupos/">Comparar grupos</a><span class="tempo">70 min</span></li><li><span class="num">10</span><a href="10_O_tempo_nos_dados/">O tempo nos dados</a><span class="tempo">70 min</span></li><li><span class="num">11</span><a href="11_Relacoes_dispersao_e_correlacao/">Relações: dispersão e correlação</a><span class="tempo">70 min</span></li></ul></div><div class="etapa"><h3>Limpar e preparar</h3><p>Ausências, valores estranhos, preenchimento e colunas novas.</p><ul class="aulas"><li><span class="num">12</span><a href="12_Dados_que_faltam_e_dados_estranhos/">Dados que faltam e dados estranhos</a><span class="tempo">80 min</span></li><li><span class="num">13</span><a href="13_Preencher_lacunas_imputacao/">Preencher lacunas: imputação</a><span class="tempo">80 min</span></li><li><span class="num">14</span><a href="14_Criar_novas_colunas_atributos/">Criar novas colunas: atributos</a><span class="tempo">70 min</span></li></ul></div><div class="etapa"><h3>Modelar e avaliar</h3><p>A reta, o plano, treino e teste.</p><ul class="aulas"><li><span class="num">15</span><a href="15_O_que_e_um_modelo_a_reta/">O que é um modelo: a reta</a><span class="tempo">90 min</span></li><li><span class="num">16</span><a href="16_Mais_entradas_o_plano/">Mais entradas: o plano</a><span class="tempo">80 min</span></li><li><span class="num">17</span><a href="17_Avaliar_um_modelo_treino_e_teste/">Avaliar um modelo: treino e teste</a><span class="tempo">80 min</span></li></ul></div><div class="etapa"><h3>Projeto final</h3><p>Uma análise completa, do começo ao fim.</p><ul class="aulas"><li><span class="num">18</span><a href="18_Projeto_final/">Projeto final</a><span class="tempo">cerca de 2 h</span></li></ul></div><div class="etapa"><h3>Para consultar</h3><p>Deixe abertas em outra aba enquanto estuda.</p><ul class="aulas"><li><span class="num">A1</span><a href="A1_Colinha/">Colinha</a><span class="tempo">consulta</span></li><li><span class="num">A2</span><a href="A2_Dicionario_de_erros_de_dados/">Dicionário de erros de dados</a><span class="tempo">consulta</span></li></ul></div></section>
+<section id="dados"><h2>Dados</h2>
+<p>As aulas usam os dados reais de uma pesquisa de campo numa praça de Santa Maria (RS): três campanhas (agosto de
+2015, janeiro de 2016 e julho de 2016), uma estação meteorológica e um questionário aplicado aos usuários da praça.
+O significado de cada coluna está no <a href="dicionario/">dicionário de dados</a>.</p>
+<p>GOBO, J. P. A. <i>Bioclimatologia subtropical e modelização do conforto humano</i>. Tese (Doutorado), FFLCH, Universidade de São Paulo, 2018. <a href="https://doi.org/10.11606/T.8.2018.tde-23022018-094537">DOI</a> · <a href="https://zenodo.org/records/15412056">base no Zenodo</a>. Ao usar os dados, cite a tese e o registro no Zenodo.</p></section>
+<section id="sobre"><h2>Sobre</h2>
+<p>Curso de <b>Marlon Faria</b>, da Oficina Conexão CCSRO.</p>
+<p>As páginas são feitas com o <a href="https://marimo.io">marimo</a>, que roda Python no navegador com o
+<a href="https://pyodide.org">Pyodide</a>: pandas, matplotlib e scikit-learn funcionam direto na página.</p></section>
+
+<footer>© 2026 Marlon Faria. Todos os direitos reservados.</footer></main>
+</body></html>
